@@ -51,5 +51,24 @@ package object SubsecuenciaMasLarga {
     else incrementales.maxBy(_.length)
   }
 
+  def ssimlComenzandoEn(i: Int, s: Secuencia): Subsecuencia = {
+    val continuaciones = for {
+      j <- (i + 1) until s.length
+      if s(j) > s(i)
+    } yield ssimlComenzandoEn(j, s)
+
+    if (continuaciones.isEmpty)
+      Seq(s(i))
+    else
+      s(i) +: continuaciones.maxBy(_.length)
+  }
+
+  def subSecIncMasLargaV2(s: Secuencia): Subsecuencia = {
+    if (s.isEmpty) Seq()
+    else {
+      val subsecs = for (i <- 0 until s.length) yield ssimlComenzandoEn(i, s)
+      subsecs.maxBy(_.length)
+    }
+  }
 
 }
