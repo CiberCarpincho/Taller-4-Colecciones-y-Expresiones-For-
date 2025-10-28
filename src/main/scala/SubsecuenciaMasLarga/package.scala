@@ -70,5 +70,4 @@ package object SubsecuenciaMasLarga {
       subsecs.maxBy(_.length)
     }
   }
-
 }
